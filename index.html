@@ -1059,31 +1059,72 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
   .reveal.on{opacity:1;transform:none}
 
-  /* INTRO OVERLAY (stile context-con.com) */
+  /* INTRO OVERLAY (stile editoriale scuro coordinato con tutto il sito) */
   .cc-intro{position:fixed;inset:0;z-index:60;overflow:hidden;touch-action:none;user-select:none;cursor:pointer}
-  .cc-surface{position:absolute;left:0;right:0;top:-128px;bottom:0;border-radius:0 0 56px 56px;background:var(--bg);box-shadow:0 30px 80px rgba(0,0,0,.14);will-change:transform}
+  .cc-surface{
+    position:absolute;left:0;right:0;top:-128px;bottom:0;border-radius:0 0 56px 56px;
+    background:radial-gradient(circle at 50% 45%, #161012 0%, #0A0A0A 72%);
+    box-shadow:0 34px 90px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.1);
+    will-change:transform;
+  }
   .cc-stage{position:absolute;left:0;right:0;top:128px;bottom:0;display:grid;place-items:center;padding:0 24px;text-align:center;perspective:900px}
   .cc-layer{grid-column:1;grid-row:1}
   .cc-loader{display:flex;flex-direction:column;align-items:center;gap:14px}
-  .cc-mascot{width:142px;height:126px;will-change:transform;position:relative;display:flex;align-items:center;justify-content:center}
-  .cc-mascot img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(0,0,0,.18))}
-  @media (min-width:1024px){.cc-mascot{width:172px;height:152px}}
+  .cc-mascot{width:146px;height:130px;will-change:transform;position:relative;display:flex;align-items:center;justify-content:center}
+  .cc-mascot img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65))}
+  @media (min-width:1024px){.cc-mascot{width:176px;height:156px}}
   .cc-loading{font-size:14px;font-weight:500;color:var(--muted)}
-  .cc-display{font-weight:800;letter-spacing:-.045em;line-height:.96;color:var(--ink)}
-  .cc-hello{max-width:14ch;font-size:clamp(42px,7.8vw,68px);line-height:1.02}
+  .cc-display{
+    font-family:var(--font-heading);font-weight:900;
+    letter-spacing:-0.04em;line-height:1.02;color:#FFFFFF;
+    text-shadow:0 4px 24px rgba(0,0,0,.65);
+  }
+  .cc-hello{max-width:14ch;font-size:clamp(44px,8.2vw,72px);line-height:1.04}
+  .cc-hand-word{
+    font-family:var(--font-hand);font-weight:700;font-size:1.22em;
+    color:#F5C200;letter-spacing:0;rotate:-3deg;
+  }
+  .cc-hand-sub{
+    font-family:var(--font-hand);font-weight:700;font-size:1.18em;
+    color:#F5C200;letter-spacing:0;
+  }
+  .cc-u-red{
+    padding-bottom:4px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7.5 C 28 4.5, 52 9, 80 6.5 S 132 3.5, 158 6.8 S 188 8.5, 197 4.5' fill='none' stroke='%23E5243B' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") left 98% / 100% 10px no-repeat;
+  }
+  .cc-circled-word{
+    position:relative;display:inline-block;isolation:isolate;color:#FFFFFF;
+  }
+  .cc-circled-word svg{
+    position:absolute;z-index:-1;left:-14px;top:-10px;
+    width:calc(100% + 28px);height:calc(100% + 20px);
+    overflow:visible;pointer-events:none;
+  }
+  .cc-circled-word path{
+    fill:none;stroke:var(--orange);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+  }
   .cc-world-pill{
     display:inline-flex;align-items:center;justify-content:center;
     vertical-align:-.06em;margin-left:.08em;line-height:1;
-    filter:drop-shadow(0 8px 18px rgba(200,30,58,.28))
+    filter:drop-shadow(0 8px 18px rgba(200,30,58,.38))
   }
-  .cc-line{max-width:16ch;margin:0 auto;font-size:clamp(36px,6.5vw,62px);line-height:1.02}
+  .cc-line{max-width:16ch;margin:0 auto;font-size:clamp(36px,6.5vw,62px);line-height:1.06}
   .cc-line.big{max-width:14ch;font-size:clamp(50px,10vw,88px);line-height:.96}
   .cc-intro [data-w]{white-space:pre;will-change:transform,opacity;transform-style:preserve-3d;display:inline-block;position:relative}
-  .cc-primary{color:var(--orange)}
+  .cc-primary{color:#FFFFFF}
   .cc-ul{position:absolute;left:0;right:0;bottom:-0.05em;height:0.11em;transform-origin:left;transform:scaleX(0);border-radius:999px;background:var(--orange)}
   .cc-stack{position:relative;height:64vh;width:100%;max-width:448px;will-change:transform;pointer-events:none}
-  .cc-card{position:absolute;left:50%;top:50%;margin:0;background:#fff;padding:10px 10px 36px;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.22);will-change:transform;width:min(62vw,260px)}
-  .cc-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+  .cc-card{
+    position:absolute;left:50%;top:50%;margin:0;
+    background:#FFFFFF;padding:10px 10px 28px;border-radius:16px;
+    box-shadow:0 28px 65px rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.14);
+    will-change:transform;width:min(62vw,260px);
+  }
+  .cc-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+  .cc-card figcaption{
+    margin-top:8px;font-family:var(--font-hand);font-weight:700;
+    font-size:22px;line-height:1;color:#0A0A0A;text-align:center;rotate:-1.5deg;
+  }
 
   @media (prefers-reduced-motion:no-preference){
     .cc-intro [data-billy-intro],
@@ -1115,27 +1156,30 @@
         </div>
       </div>
 
-      <!-- Layer 2: Saluto ("Ciao, sono Giorgia") -->
+      <!-- Layer 2: Saluto ("Ciao, sono Giorgia") nello stile editoriale del sito -->
       <div data-hello="true" class="cc-layer cc-display cc-hello">
-        <span data-w="true">Ciao, </span><span data-w="true">sono </span><span data-w="true">Giorgia</span>
+        <span data-w="true" class="cc-hand-word">Ciao, </span><br><span data-w="true">sono </span><span data-w="true" class="cc-u-red">Giorgia</span>
       </div>
 
-      <!-- Layer 3: Stack di 3 Polaroid (con il gattino di Giorgia!) -->
+      <!-- Layer 3: Stack di 3 Card arrotondate con caption scritte a mano -->
       <div data-stack="true" class="cc-layer cc-stack">
         <figure data-card="true" class="cc-card">
           <img src="img/gattino.jpg" alt="Il gattino di Giorgia" draggable="false">
+          <figcaption>il mio assistente 🐾</figcaption>
         </figure>
         <figure data-card="true" class="cc-card">
-          <img src="img/giorgia-2.jpg" alt="" draggable="false">
+          <img src="img/u-58.jpg" alt="Unghie Bordeaux" draggable="false">
+          <figcaption>bordeaux intenso ♡</figcaption>
         </figure>
         <figure data-card="true" class="cc-card">
-          <img src="img/dopo.jpg" alt="" draggable="false">
+          <img src="img/u-02.jpg" alt="Unghie Baby Boomer" draggable="false">
+          <figcaption>cura in ogni dettaglio ✨</figcaption>
         </figure>
       </div>
 
-      <!-- Layer 4: Unica frase dopo le foto ("Adesso vi presento il vostro mondo 💅🏻") -->
+      <!-- Layer 4: Unica frase dopo le foto nello stile editoriale del sito -->
       <p data-line="true" class="cc-layer cc-display cc-line">
-        <span data-w="true">Adesso </span><span data-w="true">vi </span><span data-w="true">presento </span><span data-w="true">il </span><span data-w="true">vostro </span><span data-w="true" class="cc-primary">mondo <span class="cc-world-pill" aria-hidden="true">💅🏻</span></span>
+        <span data-w="true" class="cc-hand-sub">Adesso </span><span data-w="true" class="cc-hand-sub">ti </span><span data-w="true" class="cc-hand-sub">presento </span><br><span data-w="true">il </span><span data-w="true">tuo </span><span data-w="true" class="cc-circled-word">mondo<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M110 5 C 40 2, 4 18, 8 34 C 12 56, 120 62, 178 50 C 204 42, 200 12, 150 6 C 130 3, 104 3, 88 8"></path></svg> <span class="cc-world-pill" aria-hidden="true">💅🏻</span></span>
       </p>
     </div>
   </div>
