@@ -1187,6 +1187,11 @@
   .cf-wa u{color:var(--ink)}
   .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .cf-big{font-size:54px;line-height:1;margin-bottom:8px}
+  .cf-sending,.cf-sent{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600}
+  .cf-sending{color:var(--muted)}
+  .cf-sent{color:#1FA855}
+  .cf-spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--orange);animation:cfSpin .8s linear infinite}
+  @keyframes cfSpin{to{transform:rotate(360deg)}}
   body.cf-lock{overflow:hidden}
 </style>
 </head>
@@ -1722,6 +1727,8 @@
       <div class="cf-big">💌</div>
       <div class="cf-q">Grazie <span class="cf-nm"></span>!</div>
       <p style="color:var(--muted)">Ho ricevuto la tua candidatura. Ti scrivo io su WhatsApp il prima possibile.</p>
+      <div class="cf-sending" id="cfSending"><span class="cf-spin" aria-hidden="true"></span>Sto inviando… tieni aperta la pagina qualche secondo</div>
+      <div class="cf-sent" id="cfSent" hidden>✓ Candidatura arrivata a Giorgia</div>
       <button type="button" class="btn" data-cf-close>Torna al sito</button>
     </div>
 
@@ -1983,6 +1990,7 @@
     // Invio in sottofondo
     async function send(d) {
       pending = true;
+      $('cfSending').hidden = false; $('cfSent').hidden = true;
       try {
         const fd = new FormData();
         fd.append('Nome', d.nome);
@@ -1997,6 +2005,7 @@
         const r = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'invio fallito');
+        $('cfSending').hidden = true; $('cfSent').hidden = false;
       } catch (x) {
         console.warn('Form candidatura:', x);
         const t = `Ciao Giorgia! Sono ${d.nome}, vorrei candidarmi per farmi fare le unghie da te 😍 Il mio numero è ${d.tel}` + (d.idea ? `. Vorrei: ${d.idea}` : '');
