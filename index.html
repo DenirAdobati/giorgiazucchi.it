@@ -1945,6 +1945,8 @@
         form.reset(); go(3);
       } catch (x) {
         console.warn('Form candidatura:', x);
+        const t = `Ciao Giorgia! Sono ${name.value}, vorrei candidarmi per farmi fare le unghie da te 😍 Il mio numero è ${phone.value.trim()}`;
+        cf.querySelectorAll('.js-wa').forEach(w => w.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(t)}`);
         go('err');
       } finally {
         send.disabled = false; send.textContent = 'Invia la mia candidatura →';
