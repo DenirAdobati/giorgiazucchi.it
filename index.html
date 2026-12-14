@@ -1861,9 +1861,9 @@
   document.querySelectorAll('.js-wa').forEach(a => { a.href = WA_URL; });
 
   // === FORM CANDIDATURA ===
-  // Le candidature arrivano via email a Giorgia (giorgiazucchi3@gmail.com) tramite Web3Forms (web3forms.com, gratuito).
-  // WEB3_KEY = codice di accesso ("Access Key") che Web3Forms ha mandato a Giorgia via email.
-  const WEB3_KEY = "CHIAVE_WEB3FORMS";
+  // Le candidature arrivano via email a Giorgia tramite FormSubmit (formsubmit.co, gratuito).
+  // La prima volta FormSubmit manda a questo indirizzo un'email di attivazione: va cliccato "Activate".
+  const FORM_EMAIL = "giorgiazucchi3@gmail.com";
   (function() {
     const cf = document.getElementById('cf');
     const form = document.getElementById('cfForm');
@@ -1883,7 +1883,7 @@
       if (f) setTimeout(() => f.focus(), 60);
     }
     function open(e) {
-      if (WEB3_KEY.length < 30) return; // senza codice configurato resta il link WhatsApp
+      if (!FORM_EMAIL.includes('@')) return; // senza email configurata resta il link WhatsApp
       e.preventDefault();
       cf.classList.add('open'); cf.setAttribute('aria-hidden', 'false');
       document.body.classList.add('cf-lock');
@@ -1928,16 +1928,16 @@
 
       send.disabled = true; send.textContent = 'Invio in corso…';
       try {
-        const r = await fetch('https://api.web3forms.com/submit', {
+        const r = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            access_key: WEB3_KEY,
-            subject: `Nuova candidatura unghie: ${name.value}`,
-            from_name: 'Sito giorgiazucchi.it',
             Nome: name.value,
             Telefono: phone.value.trim(),
-            'Consenso privacy': 'Sì'
+            'Consenso privacy': 'Sì',
+            _subject: `Nuova candidatura unghie: ${name.value}`,
+            _template: 'table',
+            _captcha: 'false'
           })
         });
         const j = await r.json().catch(() => ({}));
