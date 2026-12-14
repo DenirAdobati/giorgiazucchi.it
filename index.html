@@ -1586,7 +1586,7 @@
           <span class="faq-ico" aria-hidden="true">+</span>
         </summary>
         <div class="faq-ans">
-          Ti basta cliccare su <span class="txt-hl">Candidati ora</span> qui nella pagina: mi lasci il tuo nome e il tuo numero e in 30 secondi hai fatto. Poi ti ricontatto io personalmente per scegliere insieme giorno e ora!
+          Ti basta cliccare su <span class="txt-hl">Candidati ora</span> qui nella pagina: si aprirà direttamente la mia chat WhatsApp con un messaggio già pronto. Appena me lo invii ti rispondo io personalmente per scegliere insieme giorno e ora!
         </div>
       </details>
 
@@ -1895,6 +1895,11 @@
   // Le candidature arrivano via email a Giorgia tramite FormSubmit (formsubmit.co, gratuito, attivato il 14/12/2026).
   // L'invio parte in sottofondo: la ragazza vede subito "Grazie"; se l'invio fallisce compare la schermata di errore.
   const FORM_EMAIL = "giorgiazucchi3@gmail.com";
+  // Script Google sull'account di Giorgia (file google-script.js): se c'è il link, le candidature passano da lì (più veloce).
+  const SCRIPT_URL = "";
+  // FORM_ATTIVO = false: i pulsanti "Candidati ora" aprono direttamente WhatsApp (il form resta pronto ma spento).
+  // Mettere true quando lo script Google è installato e SCRIPT_URL è compilato.
+  const FORM_ATTIVO = false;
   (function() {
     const cf = document.getElementById('cf');
     const form = document.getElementById('cfForm');
@@ -1920,7 +1925,7 @@
       document.body.classList.add('cf-lock');
     }
     function open(e) {
-      if (!FORM_EMAIL.includes('@')) return; // senza email configurata resta il link WhatsApp
+      if (!FORM_ATTIVO) return; // form spento: il pulsante apre la chat WhatsApp
       e.preventDefault();
       show();
       if (!cf.querySelector('[data-step="4"]').classList.contains('on')) go(1);
@@ -1992,6 +1997,18 @@
       pending = true;
       $('cfSending').hidden = false; $('cfSent').hidden = true;
       try {
+        if (SCRIPT_URL) {
+          const foto = d.foto ? await new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = ko; fr.readAsDataURL(d.foto); }) : '';
+          const r = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ nome: d.nome, tel: d.tel, idea: d.idea, foto })
+          });
+          const j = await r.json();
+          if (!j.ok) throw new Error(j.error || 'invio fallito');
+          $('cfSending').hidden = true; $('cfSent').hidden = false;
+          return;
+        }
         const fd = new FormData();
         fd.append('Nome', d.nome);
         fd.append('Telefono', d.tel);
