@@ -1141,6 +1141,42 @@
     .reveal{opacity:1;transform:none;transition:none}
     .dot{animation:none}
   }
+
+  /* === FORM CANDIDATURA (finestra a passi) === */
+  .cf{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(10,10,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .25s}
+  .cf.open{opacity:1;pointer-events:auto}
+  .cf-box{position:relative;width:100%;max-width:440px;background:var(--card);border-radius:28px;
+    padding:34px 28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+  .cf.open .cf-box{transform:none}
+  .cf-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);
+    font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+  .cf-dots{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+  .cf-dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .25s}
+  .cf-dots i.on{width:22px;background:var(--orange)}
+  .cf-step{display:none;text-align:center;animation:cfIn .35s ease}
+  .cf-step.on{display:block}
+  @keyframes cfIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  .cf-ava{width:74px;height:74px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  .cf-hand{font-family:var(--font-hand);font-size:26px;color:var(--orange);line-height:1.1}
+  .cf-q{font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:1.2;margin:6px 0 18px}
+  .cf-in{width:100%;font:500 17px var(--font-body);padding:15px 18px;border-radius:16px;border:2px solid var(--line);
+    background:var(--bg);color:var(--ink);outline:none;transition:border-color .2s;text-align:center}
+  .cf-in:focus{border-color:var(--orange);background:#fff}
+  .cf-in.bad{border-color:var(--red-draw)}
+  .cf-err{color:var(--red-draw);font-size:13px;min-height:20px;margin-top:6px}
+  .cf-ok{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.45;color:var(--muted);margin:6px 0 4px;cursor:pointer}
+  .cf-ok input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--orange);cursor:pointer}
+  .cf-ok a{color:var(--ink);text-decoration:underline}
+  .cf .btn{width:100%;justify-content:center;border:0;cursor:pointer;font-size:16px;padding:15px 22px;margin-top:10px}
+  .cf .btn[disabled]{opacity:.6;cursor:wait}
+  .cf-back{background:none;border:0;color:var(--muted);font:500 14px var(--font-body);margin-top:12px;cursor:pointer}
+  .cf-wa{display:block;margin-top:14px;font-size:13px;color:var(--muted)}
+  .cf-wa u{color:var(--ink)}
+  .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .cf-big{font-size:54px;line-height:1;margin-bottom:8px}
+  body.cf-lock{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1534,7 +1570,7 @@
           <span class="faq-ico" aria-hidden="true">+</span>
         </summary>
         <div class="faq-ans">
-          Ti basta cliccare su <span class="txt-hl">Candidati ora</span> qui nella pagina: si aprirà direttamente la mia chat WhatsApp con un messaggio già pronto. Appena me lo invii ti rispondo io personalmente per scegliere insieme giorno e ora!
+          Ti basta cliccare su <span class="txt-hl">Candidati ora</span> qui nella pagina: mi lasci il tuo nome e il tuo numero e in 30 secondi hai fatto. Poi ti ricontatto io personalmente per scegliere insieme giorno e ora!
         </div>
       </details>
 
@@ -1627,6 +1663,53 @@
 <footer>
   Giorgia · Onicotecnica · <a href="https://www.instagram.com/onicotecnica_giorgia/" target="_blank" rel="noopener">Instagram</a>
 </footer>
+
+<!-- === FORM CANDIDATURA === -->
+<div class="cf" id="cf" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-hidden="true">
+  <form class="cf-box" id="cfForm" novalidate>
+    <button type="button" class="cf-x" data-cf-close aria-label="Chiudi">×</button>
+    <div class="cf-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <input class="cf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="cf-step on" data-step="1">
+      <img class="cf-ava" src="img/giorgia-profilo.jpg" alt="Giorgia">
+      <div class="cf-hand">Piacere, io sono Giorgia 💅🏻</div>
+      <div class="cf-q" id="cfTitle">Tu come ti chiami?</div>
+      <input class="cf-in" id="cfName" type="text" name="nome" placeholder="Il tuo nome" autocomplete="given-name" maxlength="60">
+      <div class="cf-err" id="cfNameErr"></div>
+      <button type="button" class="btn" id="cfNext">Avanti →</button>
+    </div>
+
+    <div class="cf-step" data-step="2">
+      <div class="cf-hand">Che bello, <span class="cf-nm"></span>! 🫶🏻</div>
+      <div class="cf-q">A che numero posso ricontattarti?</div>
+      <input class="cf-in" id="cfPhone" type="tel" name="telefono" placeholder="Es. 333 123 4567" autocomplete="tel" inputmode="tel" maxlength="20">
+      <div class="cf-err" id="cfPhoneErr"></div>
+      <label class="cf-ok">
+        <input type="checkbox" id="cfPrivacy">
+        <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento all'uso del mio nome e numero per essere ricontattata.</span>
+      </label>
+      <div class="cf-err" id="cfPrivErr"></div>
+      <button type="submit" class="btn" id="cfSend">Invia la mia candidatura →</button>
+      <button type="button" class="cf-back" id="cfBack">← Indietro</button>
+    </div>
+
+    <div class="cf-step" data-step="3">
+      <div class="cf-big">💌</div>
+      <div class="cf-q">Grazie <span class="cf-nm"></span>!</div>
+      <p style="color:var(--muted)">Ho ricevuto la tua candidatura. Ti ricontatto io personalmente il prima possibile.</p>
+      <button type="button" class="btn" data-cf-close>Torna al sito</button>
+    </div>
+
+    <div class="cf-step" data-step="err">
+      <div class="cf-big">😕</div>
+      <div class="cf-q">Ops, qualcosa non è andato</div>
+      <p style="color:var(--muted)">La candidatura non è partita. Riprova tra un attimo oppure scrivimi direttamente su WhatsApp.</p>
+      <button type="button" class="btn" id="cfRetry">Riprova</button>
+      <a class="cf-wa js-wa" href="#" target="_blank" rel="noopener">Oppure <u>scrivimi su WhatsApp</u></a>
+    </div>
+  </form>
+</div>
 
 <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js"></script>
@@ -1774,14 +1857,100 @@
   // === LINK WHATSAPP CON MESSAGGIO PREIMPOSTATO ===
   const WA_PHONE = "393336553437";
   const WA_TEXT = "Ciao Giorgia! Sono qui per candidarmi per farmi fare le unghie da te 😍";
-  const FORM_URL = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(WA_TEXT)}`;
+  const WA_URL = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(WA_TEXT)}`;
+  document.querySelectorAll('.js-wa').forEach(a => { a.href = WA_URL; });
 
-  // Tutti i tasti "Candidati" (.js-typeform e .js-form) aprono direttamente la chat WhatsApp con il messaggio preimpostato
-  document.querySelectorAll('.js-typeform, .js-form').forEach(a => {
-    a.href = FORM_URL;
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
+  // === FORM CANDIDATURA ===
+  // Le candidature arrivano via email a Giorgia tramite FormSubmit (formsubmit.co, gratuito).
+  // La prima volta FormSubmit manda a questo indirizzo un'email di attivazione: va cliccato "Activate".
+  const FORM_EMAIL = "giorgiazucchi3@gmail.com";
+  (function() {
+    const cf = document.getElementById('cf');
+    const form = document.getElementById('cfForm');
+    const name = document.getElementById('cfName');
+    const phone = document.getElementById('cfPhone');
+    const priv = document.getElementById('cfPrivacy');
+    const send = document.getElementById('cfSend');
+    const dots = [...cf.querySelectorAll('.cf-dots i')];
+    const err = (id, t) => { document.getElementById(id).textContent = t || ''; };
+    const nice = v => v.trim().replace(/\s+/g, ' ').replace(/^./, c => c.toUpperCase());
+
+    function go(step) {
+      cf.querySelectorAll('.cf-step').forEach(el => el.classList.toggle('on', el.dataset.step == step));
+      const n = step === 'err' ? 2 : +step;
+      dots.forEach((d, i) => d.classList.toggle('on', i < n));
+      const f = cf.querySelector('.cf-step.on .cf-in');
+      if (f) setTimeout(() => f.focus(), 60);
+    }
+    function open(e) {
+      if (!FORM_EMAIL.includes('@')) return; // senza email configurata resta il link WhatsApp
+      e.preventDefault();
+      cf.classList.add('open'); cf.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('cf-lock');
+      if (!cf.querySelector('[data-step="3"]').classList.contains('on')) go(1);
+    }
+    function close() {
+      cf.classList.remove('open'); cf.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('cf-lock');
+    }
+
+    document.querySelectorAll('.js-typeform, .js-form').forEach(a => {
+      a.href = WA_URL; a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('click', open);
+    });
+    cf.querySelectorAll('[data-cf-close]').forEach(b => b.addEventListener('click', close));
+    cf.addEventListener('click', e => { if (e.target === cf) close(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && cf.classList.contains('open')) close(); });
+
+    function step1() {
+      const v = nice(name.value);
+      if (v.length < 2) { name.classList.add('bad'); err('cfNameErr', 'Scrivimi il tuo nome 🙂'); name.focus(); return; }
+      name.classList.remove('bad'); err('cfNameErr');
+      name.value = v;
+      cf.querySelectorAll('.cf-nm').forEach(s => s.textContent = v.split(' ')[0]);
+      go(2);
+    }
+    document.getElementById('cfNext').addEventListener('click', step1);
+    name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); step1(); } });
+    document.getElementById('cfBack').addEventListener('click', () => go(1));
+    document.getElementById('cfRetry').addEventListener('click', () => go(2));
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!cf.querySelector('[data-step="2"]').classList.contains('on')) { step1(); return; }
+      const digits = phone.value.replace(/\D/g, '');
+      let ok = true;
+      if (digits.length < 9 || digits.length > 15) { phone.classList.add('bad'); err('cfPhoneErr', 'Controlla il numero: sembra incompleto'); ok = false; }
+      else { phone.classList.remove('bad'); err('cfPhoneErr'); }
+      if (!priv.checked) { err('cfPrivErr', 'Per inviare serve il consenso privacy'); ok = false; } else err('cfPrivErr');
+      if (!ok) return;
+      if (form._honey.value) { go(3); return; } // spam
+
+      send.disabled = true; send.textContent = 'Invio in corso…';
+      try {
+        const r = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            Nome: name.value,
+            Telefono: phone.value.trim(),
+            'Consenso privacy': 'Sì',
+            _subject: `Nuova candidatura unghie: ${name.value}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'invio fallito');
+        form.reset(); go(3);
+      } catch (x) {
+        console.warn('Form candidatura:', x);
+        go('err');
+      } finally {
+        send.disabled = false; send.textContent = 'Invia la mia candidatura →';
+      }
+    });
+  })();
 
   // prima / dopo
   document.querySelectorAll('.ba').forEach(b => {
