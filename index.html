@@ -1927,6 +1927,7 @@
       if (form._honey.value) { go(3); return; } // spam
 
       send.disabled = true; send.textContent = 'Invio in corso…';
+      const slow = setTimeout(() => { send.textContent = 'Ci vuole qualche secondo, non chiudere…'; }, 5000);
       try {
         const r = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
           method: 'POST',
@@ -1949,6 +1950,7 @@
         cf.querySelectorAll('.js-wa').forEach(w => w.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(t)}`);
         go('err');
       } finally {
+        clearTimeout(slow);
         send.disabled = false; send.textContent = 'Invia la mia candidatura →';
       }
     });
